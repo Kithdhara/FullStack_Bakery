@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --color-cream: #FBF7F2;
+  --color-warm: #F3EBE1;
+  --color-ink: #1C1917;
+  --color-stone: #78716C;
+  --color-brand: #E85D04;
+  --color-brand-soft: #F48C06;
+  --color-brand-deep: #C44D03;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 28%, transparent);
+    color: var(--color-ink);
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand);
+    padding: 0.875rem 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 10px 30px color-mix(in oklab, var(--color-brand) 28%, transparent);
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px color-mix(in oklab, var(--color-brand) 36%, transparent);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+    background-color: white;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    transition:
+      border-color 0.25s ease,
+      color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: color-mix(in oklab, var(--color-brand) 45%, transparent);
+    color: var(--color-brand);
+    background-color: color-mix(in oklab, var(--color-brand) 6%, white);
+    transform: translateY(-1px);
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+    background-color: white;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .field-input:focus {
+    border-color: color-mix(in oklab, var(--color-brand) 45%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand) 15%, transparent);
+  }
+}
